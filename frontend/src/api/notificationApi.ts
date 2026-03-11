@@ -3,7 +3,7 @@ import api from './axios'
 export interface NotificationRequest {
   title: string
   message: string
-  type: 'INFO' | 'WARNING' | 'ALERT'
+  type: 'ANNOUNCEMENT' | 'ALERT' | 'REMINDER'
   targetType: 'ALL' | 'DEPARTMENT' | 'INDIVIDUAL'
   targetId?: number
 }

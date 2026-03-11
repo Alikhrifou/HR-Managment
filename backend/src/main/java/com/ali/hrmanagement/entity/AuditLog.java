@@ -11,6 +11,8 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@ToString(exclude = {"performer"})
+@EqualsAndHashCode(of = "id")
 public class AuditLog {
 
     @Id

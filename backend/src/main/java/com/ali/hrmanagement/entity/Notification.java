@@ -11,6 +11,8 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@ToString(exclude = {"sender"})
+@EqualsAndHashCode(of = "id")
 public class Notification {
 
     @Id

@@ -12,6 +12,8 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@ToString(exclude = {"employee"})
+@EqualsAndHashCode(of = "id")
 public class VacationPolicy {
 
     @Id

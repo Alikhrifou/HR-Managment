@@ -11,6 +11,8 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@ToString(exclude = {"employee", "uploadedBy"})
+@EqualsAndHashCode(of = "id")
 public class Document {
 
     @Id

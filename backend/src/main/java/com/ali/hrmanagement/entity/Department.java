@@ -11,6 +11,8 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@ToString(exclude = {"manager"})
+@EqualsAndHashCode(of = "id")
 public class Department {
 
     @Id

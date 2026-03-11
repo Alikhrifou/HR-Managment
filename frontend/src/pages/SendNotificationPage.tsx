@@ -9,9 +9,13 @@ import type { DepartmentResponse } from '../api/departmentApi'
 const schema = yup.object({
   title: yup.string().required('Title is required'),
   message: yup.string().required('Message is required'),
-  type: yup.string().oneOf(['INFO', 'WARNING', 'ALERT']).required(),
+  type: yup.string().oneOf(['ANNOUNCEMENT', 'ALERT', 'REMINDER']).required(),
   targetType: yup.string().oneOf(['ALL', 'DEPARTMENT', 'INDIVIDUAL']).required(),
-  targetId: yup.number().optional(),
+  targetId: yup.number().when('targetType', {
+    is: (v: string) => v === 'DEPARTMENT' || v === 'INDIVIDUAL',
+    then: (s) => s.required('Please select a target').typeError('Please select a target'),
+    otherwise: (s) => s.optional(),
+  }),
 })
 
 type FormData = yup.InferType<typeof schema>
@@ -28,7 +32,7 @@ export default function SendNotificationPage() {
     watch,
     setError,
     formState: { errors, isSubmitting },
-  } = useForm<FormData>({ resolver: yupResolver(schema), defaultValues: { type: 'INFO', targetType: 'ALL' } })
+  } = useForm<FormData>({ resolver: yupResolver(schema), defaultValues: { type: 'ANNOUNCEMENT', targetType: 'ALL' } })
 
   const watchTargetType = watch('targetType')
 
@@ -77,8 +81,8 @@ export default function SendNotificationPage() {
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Type</label>
               <select {...register('type')} className={inputCls}>
-                <option value="INFO">Info</option>
-                <option value="WARNING">Warning</option>
+                <option value="ANNOUNCEMENT">Announcement</option>
+                <option value="REMINDER">Reminder</option>
                 <option value="ALERT">Alert (sends email)</option>
               </select>
             </div>
@@ -99,6 +103,7 @@ export default function SendNotificationPage() {
                 <option value="">— Select Department —</option>
                 {departments.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
               </select>
+              {errors.targetId && <p className="text-red-500 text-xs mt-1">{errors.targetId.message}</p>}
             </div>
           )}
 
@@ -106,6 +111,7 @@ export default function SendNotificationPage() {
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Employee ID</label>
               <input {...register('targetId', { valueAsNumber: true })} type="number" className={inputCls} placeholder="Employee ID" />
+              {errors.targetId && <p className="text-red-500 text-xs mt-1">{errors.targetId.message}</p>}
             </div>
           )}
 

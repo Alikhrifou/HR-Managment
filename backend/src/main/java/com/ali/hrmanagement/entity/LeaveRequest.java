@@ -13,6 +13,8 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@ToString(exclude = {"employee", "approvedBy"})
+@EqualsAndHashCode(of = "id")
 public class LeaveRequest {
 
     @Id

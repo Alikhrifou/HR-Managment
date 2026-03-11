@@ -1,7 +1,9 @@
 import axios from 'axios'
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080',
+  // Empty string = relative URL → goes through Vite's /api proxy in dev.
+  // Set VITE_API_BASE_URL in .env for production.
+  baseURL: import.meta.env.VITE_API_BASE_URL || '',
 })
 
 api.interceptors.request.use((config) => {

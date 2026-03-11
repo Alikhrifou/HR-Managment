@@ -95,9 +95,15 @@ public class NotificationService {
     private List<Employee> resolveTargets(NotificationRequest request) {
         return switch (request.getTargetType()) {
             case ALL -> employeeRepository.findAll();
-            case DEPARTMENT -> employeeRepository.findByDepartmentId(request.getTargetId());
-            case INDIVIDUAL -> employeeRepository.findById(request.getTargetId())
-                    .map(List::of).orElse(List.of());
+            case DEPARTMENT -> {
+                if (request.getTargetId() == null) yield List.of();
+                yield employeeRepository.findByDepartmentId(request.getTargetId());
+            }
+            case INDIVIDUAL -> {
+                if (request.getTargetId() == null) yield List.of();
+                yield employeeRepository.findById(request.getTargetId())
+                        .map(List::of).orElse(List.of());
+            }
         };
     }
 

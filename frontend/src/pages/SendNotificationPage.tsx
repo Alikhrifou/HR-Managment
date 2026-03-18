@@ -5,6 +5,7 @@ import * as yup from 'yup'
 import { notificationApi } from '../api/notificationApi'
 import { departmentApi } from '../api/departmentApi'
 import type { DepartmentResponse } from '../api/departmentApi'
+import FormField from '../components/FormField'
 
 const schema = yup.object({
   title: yup.string().required('Title is required'),
@@ -63,50 +64,42 @@ export default function SendNotificationPage() {
           </div>
         )}
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
+          <FormField label="Title" error={errors.title?.message}>
             <input {...register('title')} className={inputCls} placeholder="Notification title" />
-            {errors.title && <p className="text-red-500 text-xs mt-1">{errors.title.message}</p>}
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Message</label>
+          </FormField>
+          <FormField label="Message" error={errors.message?.message}>
             <textarea {...register('message')} rows={4} className={inputCls + ' resize-none'} placeholder="Notification message..." />
-            {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message.message}</p>}
-          </div>
+          </FormField>
           <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Type</label>
+            <FormField label="Type" error={errors.type?.message}>
               <select {...register('type')} className={inputCls}>
                 <option value="INFO">Info</option>
                 <option value="WARNING">Warning</option>
                 <option value="ALERT">Alert (sends email)</option>
               </select>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Target</label>
+            </FormField>
+            <FormField label="Target" error={errors.targetType?.message}>
               <select {...register('targetType')} className={inputCls}>
                 <option value="ALL">All Employees</option>
                 <option value="DEPARTMENT">Department</option>
                 <option value="INDIVIDUAL">Individual</option>
               </select>
-            </div>
+            </FormField>
           </div>
 
           {targetType === 'DEPARTMENT' && (
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Department</label>
+            <FormField label="Department">
               <select {...register('targetId', { valueAsNumber: true })} className={inputCls}>
                 <option value="">— Select Department —</option>
                 {departments.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
               </select>
-            </div>
+            </FormField>
           )}
 
           {targetType === 'INDIVIDUAL' && (
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Employee ID</label>
+            <FormField label="Employee ID">
               <input {...register('targetId', { valueAsNumber: true })} type="number" className={inputCls} placeholder="Employee ID" />
-            </div>
+            </FormField>
           )}
 
           {errors.root && <p className="text-red-500 text-sm">{errors.root.message}</p>}

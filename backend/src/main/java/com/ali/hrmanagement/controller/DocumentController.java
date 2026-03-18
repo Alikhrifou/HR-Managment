@@ -3,10 +3,10 @@ package com.ali.hrmanagement.controller;
 import com.ali.hrmanagement.dto.document.DocumentResponse;
 import com.ali.hrmanagement.repository.UserRepository;
 import com.ali.hrmanagement.service.DocumentService;
+import com.ali.hrmanagement.util.AuthUtils;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -22,11 +22,13 @@ import java.util.Map;
 @SecurityRequirement(name = "Bearer Token")
 public class DocumentController {
 
-    @Autowired
-    private DocumentService documentService;
+    private final DocumentService documentService;
+    private final UserRepository userRepository;
 
-    @Autowired
-    private UserRepository userRepository;
+    public DocumentController(DocumentService documentService, UserRepository userRepository) {
+        this.documentService = documentService;
+        this.userRepository = userRepository;
+    }
 
     @PostMapping("/upload/{employeeId}")
     @Operation(summary = "Upload a document for an employee")
@@ -35,7 +37,7 @@ public class DocumentController {
             @RequestParam("file") MultipartFile file,
             @RequestParam("docType") String docType,
             Authentication authentication) {
-        Long uploaderUserId = resolveUserId(authentication);
+        Long uploaderUserId = AuthUtils.resolveUserId(authentication, userRepository);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(documentService.upload(employeeId, file, docType, uploaderUserId));
     }
@@ -58,10 +60,5 @@ public class DocumentController {
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         documentService.delete(id);
         return ResponseEntity.noContent().build();
-    }
-
-    private Long resolveUserId(Authentication authentication) {
-        String email = authentication.getName();
-        return userRepository.findByEmail(email).map(u -> u.getId()).orElse(null);
     }
 }

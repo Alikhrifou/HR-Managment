@@ -4,13 +4,13 @@ import com.ali.hrmanagement.dto.leave.CalendarEventResponse;
 import com.ali.hrmanagement.dto.leave.LeaveRejectRequest;
 import com.ali.hrmanagement.dto.leave.LeaveRequestCreate;
 import com.ali.hrmanagement.dto.leave.LeaveRequestResponse;
-import com.ali.hrmanagement.repository.EmployeeRepository;
+import com.ali.hrmanagement.repository.UserRepository;
 import com.ali.hrmanagement.service.LeaveRequestService;
+import com.ali.hrmanagement.util.AuthUtils;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -24,11 +24,13 @@ import java.util.List;
 @SecurityRequirement(name = "Bearer Token")
 public class LeaveRequestController {
 
-    @Autowired
-    private LeaveRequestService leaveRequestService;
+    private final LeaveRequestService leaveRequestService;
+    private final UserRepository userRepository;
 
-    @Autowired
-    private EmployeeRepository employeeRepository;
+    public LeaveRequestController(LeaveRequestService leaveRequestService, UserRepository userRepository) {
+        this.leaveRequestService = leaveRequestService;
+        this.userRepository = userRepository;
+    }
 
     @PostMapping("/employee/{employeeId}")
     @Operation(summary = "Create a leave request")
@@ -67,7 +69,7 @@ public class LeaveRequestController {
     @Operation(summary = "Approve a leave request (Director/DRH)")
     public ResponseEntity<LeaveRequestResponse> approve(
             @PathVariable Long id, Authentication authentication) {
-        Long directorUserId = resolveUserId(authentication);
+        Long directorUserId = AuthUtils.resolveUserId(authentication, userRepository);
         return ResponseEntity.ok(leaveRequestService.approve(id, directorUserId));
     }
 
@@ -77,7 +79,7 @@ public class LeaveRequestController {
             @PathVariable Long id,
             @Valid @RequestBody LeaveRejectRequest rejectRequest,
             Authentication authentication) {
-        Long directorUserId = resolveUserId(authentication);
+        Long directorUserId = AuthUtils.resolveUserId(authentication, userRepository);
         return ResponseEntity.ok(leaveRequestService.reject(id, directorUserId, rejectRequest));
     }
 
@@ -86,14 +88,5 @@ public class LeaveRequestController {
     public ResponseEntity<Void> cancel(@PathVariable Long id, @RequestParam Long employeeId) {
         leaveRequestService.cancel(id, employeeId);
         return ResponseEntity.noContent().build();
-    }
-
-    private Long resolveUserId(Authentication authentication) {
-        String email = authentication.getName();
-        return employeeRepository.findAll().stream()
-                .filter(e -> e.getUser() != null && email.equals(e.getUser().getEmail()))
-                .map(e -> e.getUser().getId())
-                .findFirst()
-                .orElse(null);
     }
 }

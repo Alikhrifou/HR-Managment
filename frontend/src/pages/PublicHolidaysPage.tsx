@@ -4,6 +4,7 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 import { publicHolidayApi, type PublicHoliday } from '../api/publicHolidayApi'
 import Modal from '../components/Modal'
+import FormField, { formInputClass } from '../components/FormField'
 import { Umbrella, Trash2 } from 'lucide-react'
 
 const schema = yup.object({
@@ -60,8 +61,6 @@ export default function PublicHolidaysPage() {
 
   const handleClose = () => { reset(); setShowForm(false) }
 
-  const cls = 'w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400'
-
   return (
     <div className="space-y-4">
       {/* Page header */}
@@ -99,16 +98,12 @@ export default function PublicHolidaysPage() {
         size="sm"
       >
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
-            <input {...register('name')} className={cls} placeholder="e.g. New Year's Day" />
-            {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name.message}</p>}
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Date</label>
-            <input {...register('date')} type="date" className={cls} />
-            {errors.date && <p className="text-red-500 text-xs mt-1">{errors.date.message}</p>}
-          </div>
+          <FormField label="Name" error={errors.name?.message}>
+            <input {...register('name')} className={formInputClass} placeholder="e.g. New Year's Day" />
+          </FormField>
+          <FormField label="Date" error={errors.date?.message}>
+            <input {...register('date')} type="date" className={formInputClass} />
+          </FormField>
           {errors.root && <p className="text-red-500 text-sm">{errors.root.message}</p>}
           <div className="flex justify-end gap-3 pt-2 border-t border-gray-100">
             <button

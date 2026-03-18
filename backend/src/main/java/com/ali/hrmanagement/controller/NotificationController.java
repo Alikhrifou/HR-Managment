@@ -4,11 +4,11 @@ import com.ali.hrmanagement.dto.notification.NotificationRequest;
 import com.ali.hrmanagement.dto.notification.NotificationResponse;
 import com.ali.hrmanagement.repository.UserRepository;
 import com.ali.hrmanagement.service.NotificationService;
+import com.ali.hrmanagement.util.AuthUtils;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -22,18 +22,20 @@ import java.util.List;
 @SecurityRequirement(name = "Bearer Token")
 public class NotificationController {
 
-    @Autowired
-    private NotificationService notificationService;
+    private final NotificationService notificationService;
+    private final UserRepository userRepository;
 
-    @Autowired
-    private UserRepository userRepository;
+    public NotificationController(NotificationService notificationService, UserRepository userRepository) {
+        this.notificationService = notificationService;
+        this.userRepository = userRepository;
+    }
 
     @PostMapping
     @Operation(summary = "Send a notification (DRH)")
     public ResponseEntity<NotificationResponse> send(
             @Valid @RequestBody NotificationRequest request,
             Authentication authentication) {
-        Long senderUserId = resolveUserId(authentication);
+        Long senderUserId = AuthUtils.resolveUserId(authentication, userRepository);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(notificationService.send(senderUserId, request));
     }
@@ -62,10 +64,5 @@ public class NotificationController {
     @Operation(summary = "Get unread notification count")
     public ResponseEntity<Long> getUnreadCount(@PathVariable Long employeeId) {
         return ResponseEntity.ok(notificationService.getUnreadCount(employeeId));
-    }
-
-    private Long resolveUserId(Authentication authentication) {
-        String email = authentication.getName();
-        return userRepository.findByEmail(email).map(u -> u.getId()).orElse(null);
     }
 }

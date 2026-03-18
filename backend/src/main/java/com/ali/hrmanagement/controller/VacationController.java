@@ -7,7 +7,6 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,8 +16,11 @@ import org.springframework.web.bind.annotation.*;
 @SecurityRequirement(name = "Bearer Token")
 public class VacationController {
 
-    @Autowired
-    private VacationService vacationService;
+    private final VacationService vacationService;
+
+    public VacationController(VacationService vacationService) {
+        this.vacationService = vacationService;
+    }
 
     @GetMapping("/balance/{employeeId}")
     @Operation(summary = "Get vacation balance for an employee")

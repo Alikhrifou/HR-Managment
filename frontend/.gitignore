@@ -25,3 +25,6 @@ dist-ssr/
 
 # Bun
 bun.lockb
+
+# Ignore npm lockfile (project uses Bun)
+package-lock.json

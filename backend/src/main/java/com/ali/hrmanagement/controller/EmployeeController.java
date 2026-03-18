@@ -13,7 +13,6 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -28,17 +27,18 @@ import java.util.Map;
 @SecurityRequirement(name = "Bearer Token")
 public class EmployeeController {
 
-    @Autowired
-    private EmployeeService employeeService;
+    private final EmployeeService employeeService;
+    private final VacationService vacationService;
+    private final LeaveRequestService leaveRequestService;
+    private final DocumentService documentService;
 
-    @Autowired
-    private VacationService vacationService;
-
-    @Autowired
-    private LeaveRequestService leaveRequestService;
-
-    @Autowired
-    private DocumentService documentService;
+    public EmployeeController(EmployeeService employeeService, VacationService vacationService,
+                              LeaveRequestService leaveRequestService, DocumentService documentService) {
+        this.employeeService = employeeService;
+        this.vacationService = vacationService;
+        this.leaveRequestService = leaveRequestService;
+        this.documentService = documentService;
+    }
 
     @GetMapping
     @Operation(summary = "Get all employees")

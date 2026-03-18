@@ -5,6 +5,7 @@ import * as yup from 'yup'
 import { employeeApi, type EmployeeRequest, type EmployeeResponse } from '../api/employeeApi'
 import { departmentApi, type DepartmentResponse } from '../api/departmentApi'
 import Modal from './Modal'
+import FormField, { formInputClass } from './FormField'
 
 const schema = yup.object({
   firstName: yup.string().required('First name is required'),
@@ -29,17 +30,7 @@ interface EmployeeFormModalProps {
   onCreated: () => void
 }
 
-const cls = 'w-full border border-gray-200 rounded-lg p-3! text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 bg-white my-2'
-
-function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
-      {children}
-      {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
-    </div>
-  )
-}
+const cls = `${formInputClass} p-3! my-2`
 
 export default function EmployeeFormModal({ isOpen, onClose, onCreated }: EmployeeFormModalProps) {
   const [departments, setDepartments] = useState<DepartmentResponse[]>([])
@@ -88,42 +79,42 @@ export default function EmployeeFormModal({ isOpen, onClose, onCreated }: Employ
       size="lg"
     >
       <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-5">
-        <Field label="First Name" error={errors.firstName?.message} >
+        <FormField label="First Name" error={errors.firstName?.message} >
           <input {...register('firstName')} className={cls} placeholder="John" />
-        </Field>
-        <Field label="Last Name" error={errors.lastName?.message}>
+        </FormField>
+        <FormField label="Last Name" error={errors.lastName?.message}>
           <input {...register('lastName')} className={cls} placeholder="Doe" />
-        </Field>
-        <Field label="Email" error={errors.email?.message}>
+        </FormField>
+        <FormField label="Email" error={errors.email?.message}>
           <input {...register('email')} type="email" className={cls} placeholder="john@company.com" />
-        </Field>
-        <Field label="Phone">
+        </FormField>
+        <FormField label="Phone">
           <input {...register('phone')} className={cls} placeholder="+1 555 0000" />
-        </Field>
-        <Field label="Role" error={errors.role?.message}>
+        </FormField>
+        <FormField label="Role" error={errors.role?.message}>
           <select {...register('role')} className={cls}>
             <option value="EMPLOYEE">Employee</option>
             <option value="DIRECTOR">Director</option>
             <option value="DRH">DRH</option>
           </select>
-        </Field>
-        <Field label="Department">
+        </FormField>
+        <FormField label="Department">
           <select {...register('departmentId', { valueAsNumber: true })} className={cls}>
             <option value="">— Select —</option>
             {departments.map((d) => (
               <option key={d.id} value={d.id}>{d.name}</option>
             ))}
           </select>
-        </Field>
-        <Field label="Reports To (Director)">
+        </FormField>
+        <FormField label="Reports To (Director)">
           <select {...register('directorId', { valueAsNumber: true })} className={cls}>
             <option value="">— None —</option>
             {directors.map((d) => (
               <option key={d.id} value={d.id}>{d.firstName} {d.lastName}</option>
             ))}
           </select>
-        </Field>
-        <Field label="Contract Type">
+        </FormField>
+        <FormField label="Contract Type">
           <select {...register('contractType')} className={cls}>
             <option value="">— Select —</option>
             <option value="CDI">CDI</option>
@@ -131,24 +122,24 @@ export default function EmployeeFormModal({ isOpen, onClose, onCreated }: Employ
             <option value="INTERN">Intern</option>
             <option value="FREELANCE">Freelance</option>
           </select>
-        </Field>
-        <Field label="Start Date">
+        </FormField>
+        <FormField label="Start Date">
           <input {...register('startDate')} type="date" className={cls} />
-        </Field>
-        <Field label="National ID">
+        </FormField>
+        <FormField label="National ID">
           <input {...register('nationalIdNumber')} className={cls} />
-        </Field>
-        <Field label="Nationality">
+        </FormField>
+        <FormField label="Nationality">
           <input {...register('nationality')} className={cls} />
-        </Field>
-        <Field label="Annual Vacation Days">
+        </FormField>
+        <FormField label="Annual Vacation Days">
           <input
             {...register('annualVacationDays', { valueAsNumber: true })}
             type="number"
             min={0}
             className={cls}
           />
-        </Field>
+        </FormField>
 
         {errors.root && (
           <p className="text-red-500 text-sm sm:col-span-2">{errors.root.message}</p>

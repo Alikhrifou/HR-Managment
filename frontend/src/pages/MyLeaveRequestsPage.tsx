@@ -6,6 +6,7 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
 import StatusBadge from '../components/StatusBadge'
 import LeaveCalendar from '../components/LeaveCalendar'
+import FormField from '../components/FormField'
 
 const schema = yup.object({
   startDate: yup.string().required('Start date is required'),
@@ -89,22 +90,19 @@ export default function MyLeaveRequestsPage() {
         <div className="bg-white rounded-xl shadow p-6">
           <h2 className="text-lg font-semibold text-gray-700 mb-4">New Leave Request</h2>
           <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Start Date</label>
+            <FormField label="Start Date" error={errors.startDate?.message}>
               <input type="date" {...register('startDate')}
                 className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
-              {errors.startDate && <p className="text-red-500 text-xs mt-1">{errors.startDate.message}</p>}
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">End Date</label>
+            </FormField>
+            <FormField label="End Date" error={errors.endDate?.message}>
               <input type="date" {...register('endDate')}
                 className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
-              {errors.endDate && <p className="text-red-500 text-xs mt-1">{errors.endDate.message}</p>}
-            </div>
+            </FormField>
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-1">Note (optional)</label>
-              <textarea {...register('employeeNote')} rows={3}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none resize-none" />
+              <FormField label="Note (optional)">
+                <textarea {...register('employeeNote')} rows={3}
+                  className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none resize-none" />
+              </FormField>
             </div>
             {errors.root && <p className="text-red-500 text-sm md:col-span-2">{errors.root.message}</p>}
             <div className="md:col-span-2">

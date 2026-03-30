@@ -2,6 +2,7 @@ import { Calendar, dateFnsLocalizer } from 'react-big-calendar'
 import { format, parse, startOfWeek, getDay } from 'date-fns'
 import { enUS } from 'date-fns/locale/en-US'
 import 'react-big-calendar/lib/css/react-big-calendar.css'
+import { useEffect, useRef, useState } from 'react'
 import type { CalendarEvent } from '../api/leaveApi'
 
 const locales = { 'en-US': enUS }
@@ -19,6 +20,19 @@ interface Props {
 }
 
 export default function LeaveCalendar({ events }: Props) {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const [height, setHeight] = useState(420)
+
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) => {
+      const w = entry.contentRect.width
+      // taller on wide screens, shorter on mobile
+      setHeight(w < 480 ? 320 : w < 768 ? 380 : 480)
+    })
+    if (containerRef.current) observer.observe(containerRef.current)
+    return () => observer.disconnect()
+  }, [])
+
   const calEvents = events.map((e) => ({
     id: e.id,
     title: `${e.title} (${e.status})`,
@@ -28,7 +42,7 @@ export default function LeaveCalendar({ events }: Props) {
   }))
 
   return (
-    <div className="bg-white rounded-xl shadow p-4" style={{ height: 500 }}>
+    <div ref={containerRef} className="bg-white rounded-xl shadow p-4" style={{ height }}>
       <Calendar
         localizer={localizer}
         events={calEvents}

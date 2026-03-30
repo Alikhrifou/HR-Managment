@@ -38,25 +38,25 @@ export default function ReportsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-800">Reports</h1>
+      <h1 className="text-2xl font-bold text-gray-800">Rapports</h1>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Employee Reports */}
         <div className="bg-white rounded-xl shadow p-6">
-          <h2 className="text-lg font-semibold text-gray-700 mb-4">Employee Reports</h2>
+          <h2 className="text-lg font-semibold text-gray-700 mb-4">Rapports des employés</h2>
           <div className="space-y-3">
             <button
               onClick={() => handleExport('employees-xlsx')}
               disabled={loading === 'employees-xlsx'}
-              className="w-full flex items-center gap-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
+              className="w-full flex items-center gap-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 cursor-pointer"
             >
               <FileSpreadsheet size={20} className="text-green-600" />
               <div className="text-left">
-                <p className="text-sm font-medium text-gray-800">Employees List (Excel)</p>
-                <p className="text-xs text-gray-500">Download as .xlsx</p>
+                <p className="text-sm font-medium text-gray-800">Liste des employés (Excel)</p>
+                <p className="text-xs text-gray-500">Télécharger en .xlsx</p>
               </div>
               {loading === 'employees-xlsx' ? (
-                <span className="ml-auto text-xs text-gray-400">Generating...</span>
+                <span className="ml-auto text-xs text-gray-400">Génération...</span>
               ) : (
                 <Download size={16} className="ml-auto text-gray-400" />
               )}
@@ -65,15 +65,15 @@ export default function ReportsPage() {
             <button
               onClick={() => handleExport('employees-pdf')}
               disabled={loading === 'employees-pdf'}
-              className="w-full flex items-center gap-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
+              className="w-full flex items-center gap-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 cursor-pointer"
             >
               <FileText size={20} className="text-red-600" />
               <div className="text-left">
-                <p className="text-sm font-medium text-gray-800">Employees List (PDF)</p>
-                <p className="text-xs text-gray-500">Download as .pdf</p>
+                <p className="text-sm font-medium text-gray-800">Liste des employés (PDF)</p>
+                <p className="text-xs text-gray-500">Télécharger en .pdf</p>
               </div>
               {loading === 'employees-pdf' ? (
-                <span className="ml-auto text-xs text-gray-400">Generating...</span>
+                <span className="ml-auto text-xs text-gray-400">Génération...</span>
               ) : (
                 <Download size={16} className="ml-auto text-gray-400" />
               )}
@@ -83,10 +83,10 @@ export default function ReportsPage() {
 
         {/* Leave Reports */}
         <div className="bg-white rounded-xl shadow p-6">
-          <h2 className="text-lg font-semibold text-gray-700 mb-4">Leave Reports</h2>
+          <h2 className="text-lg font-semibold text-gray-700 mb-4">Rapports des congés</h2>
           <div className="space-y-3 mb-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Start Date</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Date de début</label>
               <input
                 type="date"
                 value={leavesStart}
@@ -95,7 +95,7 @@ export default function ReportsPage() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">End Date</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Date de fin</label>
               <input
                 type="date"
                 value={leavesEnd}
@@ -107,15 +107,15 @@ export default function ReportsPage() {
           <button
             onClick={() => handleExport('leaves-xlsx')}
             disabled={loading === 'leaves-xlsx'}
-            className="w-full flex items-center gap-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
+            className="w-full flex items-center gap-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 cursor-pointer"
           >
             <FileSpreadsheet size={20} className="text-green-600" />
             <div className="text-left">
-              <p className="text-sm font-medium text-gray-800">Leave Requests (Excel)</p>
-              <p className="text-xs text-gray-500">Download as .xlsx</p>
+              <p className="text-sm font-medium text-gray-800">Demandes de congés (Excel)</p>
+              <p className="text-xs text-gray-500">Télécharger en .xlsx</p>
             </div>
             {loading === 'leaves-xlsx' ? (
-              <span className="ml-auto text-xs text-gray-400">Generating...</span>
+              <span className="ml-auto text-xs text-gray-400">Génération...</span>
             ) : (
               <Download size={16} className="ml-auto text-gray-400" />
             )}

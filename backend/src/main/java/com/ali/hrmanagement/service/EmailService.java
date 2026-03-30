@@ -17,7 +17,7 @@ public class EmailService {
     @Autowired(required = false)
     private JavaMailSender mailSender;
 
-    @Value("${app.frontend-url:http://localhost:5173}")
+    @Value("${app.frontend-url:http://localhost:5175}")
     private String frontendUrl;
 
     public void sendWelcomeEmail(Employee employee, String tempPassword) {

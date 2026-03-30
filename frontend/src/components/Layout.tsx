@@ -27,7 +27,7 @@ export default function Layout() {
       to={to}
       onClick={() => setSidebarOpen(false)}
       className={({ isActive }) =>
-        `flex items-center gap-5 p-4! rounded-md text-sm font-medium transition-colors ${
+        `flex items-center gap-5 p-4! rounded-md text-sm font-medium transition-colors cursor-pointer ${
           isActive
             ? 'bg-orange-500 text-white'
             : 'text-gray-300 hover:text-white hover:bg-white/10'
@@ -39,7 +39,7 @@ export default function Layout() {
     </NavLink>
   )
 
-  const roleLabel = role === 'DRH' ? 'Human Resources' : role === 'DIRECTOR' ? 'Department Director' : 'Employee'
+  const roleLabel = role === 'DRH' ? 'Ressources humaines' : role === 'DIRECTOR' ? 'Directeur de département' : 'Employé'
 
   return (
     <div className="min-h-screen flex bg-gray-50">
@@ -63,10 +63,10 @@ export default function Layout() {
             <div className="w-9 h-9 bg-orange-500 rounded-lg flex items-center justify-center shrink-0">
               <LayoutDashboard size={18} className="text-white" />
             </div>
-            <span className="text-white font-bold text-base leading-tight">HR Platform</span>
+            <span className="text-white font-bold text-base leading-tight">Plateforme RH</span>
           </div>
           <button
-            className="lg:hidden text-gray-400 hover:text-white transition-colors"
+            className="lg:hidden text-gray-400 hover:text-white transition-colors cursor-pointer"
             onClick={() => setSidebarOpen(false)}
             aria-label="Close menu"
           >
@@ -76,23 +76,23 @@ export default function Layout() {
 
         {/* Nav */}
         <nav className="flex-1 gap-5 px-3 py-2 space-y-0.5 overflow-y-auto ">
-          {navItem('/dashboard', 'Dashboard', LayoutDashboard)}
+          {navItem('/dashboard', 'Tableau de bord', LayoutDashboard)}
 
           {(role === 'DRH' || role === 'DIRECTOR') &&
-            navItem('/employees', 'Employees', Users)}
+            navItem('/employees', 'Employés', Users)}
 
           {(role === 'DRH' || role === 'DIRECTOR') &&
-            navItem('/leave-requests/review', 'Leave Management', CalendarDays)}
+            navItem('/leave-requests/review', 'Gestion des congés', CalendarDays)}
 
-          {role === 'DRH' && navItem('/departments', 'Departments', Building2)}
-          {role === 'DRH' && navItem('/employee-onboarding', 'Onboarding', UserPlus)}
-          {role === 'DRH' && navItem('/public-holidays', 'Public Holidays', Umbrella)}
-          {role === 'DRH' && navItem('/notifications/send', 'Send Notification', Bell)}
-          {role === 'DRH' && navItem('/audit-logs', 'Audit Logs', ClipboardList)}
-          {role === 'DRH' && navItem('/reports', 'Reports', BarChart3)}
+          {role === 'DRH' && navItem('/departments', 'Départements', Building2)}
+          {role === 'DRH' && navItem('/employee-onboarding', 'Intégration', UserPlus)}
+          {role === 'DRH' && navItem('/public-holidays', 'Jours fériés', Umbrella)}
+          {role === 'DRH' && navItem('/notifications/send', 'Envoyer une notification', Bell)}
+          {role === 'DRH' && navItem('/audit-logs', 'Journaux d\'audit', ClipboardList)}
+          {role === 'DRH' && navItem('/reports', 'Rapports', BarChart3)}
 
-          {navItem('/leave-requests/my', 'My Leaves', CalendarDays)}
-          {employeeId && navItem(`/employees/${employeeId}/profile`, 'My Profile', User)}
+          {role !== 'DRH' && navItem('/leave-requests/my', 'Mes congés', CalendarDays)}
+          {employeeId && navItem(`/employees/${employeeId}/profile`, 'Mon profil', User)}
           {navItem('/notifications/inbox', 'Notifications', Bell)}
         </nav>
       </aside>
@@ -104,7 +104,7 @@ export default function Layout() {
           <div className="flex items-center gap-3">
             {/* Hamburger — mobile only */}
             <button
-              className="lg:hidden text-gray-500 hover:text-gray-800 transition-colors"
+              className="lg:hidden text-gray-500 hover:text-gray-800 transition-colors cursor-pointer"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open menu"
             >
@@ -112,7 +112,7 @@ export default function Layout() {
             </button>
             <div className='px-3!'>
               <p className="font-semibold text-gray-900 text-sm leading-tight">
-                {role === 'DRH' ? 'Hr Manager' : role === 'DIRECTOR' ? 'Department Director' : 'Employee Portal'}
+                {role === 'DRH' ? 'Gestionnaire RH' : role === 'DIRECTOR' ? 'Directeur de département' : 'Portail Employé'}
               </p>
               <p className="text-xs text-gray-400 hidden sm:block">{roleLabel}</p>
             </div>
@@ -129,7 +129,7 @@ export default function Layout() {
             </div>
             <button
               onClick={handleLogout}
-              className="flex px-3! items-center gap-1.5 text-sm text-gray-500 hover:text-gray-800 transition-colors"
+              className="flex px-3! items-center gap-1.5 text-sm text-gray-500 hover:text-gray-800 transition-colors cursor-pointer"
             >
               <LogOut size={18} />
              

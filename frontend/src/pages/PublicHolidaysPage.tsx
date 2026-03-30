@@ -67,12 +67,12 @@ export default function PublicHolidaysPage() {
       {/* Page header */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Public Holidays</h1>
-          <p className="text-sm text-gray-400 mt-0.5">Manage company-wide public holidays by year</p>
+          <h1 className="text-2xl font-bold text-gray-900">Jours fériés</h1>
+          <p className="text-sm text-gray-400 mt-0.5">Gérer les jours fériés de l'entreprise par année</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
-            <label className="text-sm text-gray-500">Year:</label>
+            <label className="text-sm text-gray-500">Année :</label>
             <input
               type="number"
               value={year}
@@ -82,10 +82,10 @@ export default function PublicHolidaysPage() {
           </div>
           <button
             onClick={() => setShowForm(true)}
-            className="flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors"
+            className="flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors cursor-pointer"
           >
             <Umbrella size={16} />
-            Add Holiday
+            Ajouter un jour férié
           </button>
         </div>
       </div>
@@ -94,14 +94,14 @@ export default function PublicHolidaysPage() {
       <Modal
         isOpen={showForm}
         onClose={handleClose}
-        title="New Public Holiday"
-        description="Add a public holiday to the calendar for the selected year."
+        title="Nouveau jour férié"
+        description="Ajouter un jour férié au calendrier pour l'année sélectionnée."
         size="sm"
       >
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
-            <input {...register('name')} className={cls} placeholder="e.g. New Year's Day" />
+            <label className="block text-sm font-medium text-gray-700 mb-1">Nom</label>
+            <input {...register('name')} className={cls} placeholder="ex. Jour de l'An" />
             {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name.message}</p>}
           </div>
           <div>
@@ -114,16 +114,16 @@ export default function PublicHolidaysPage() {
             <button
               type="button"
               onClick={handleClose}
-              className="px-4 py-2 text-sm font-medium text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
+              className="px-4 py-2 text-sm font-medium text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors cursor-pointer"
             >
-              Cancel
+              Annuler
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-6 py-2 text-sm font-medium bg-orange-500 text-white rounded-lg hover:bg-orange-600 disabled:opacity-50 transition-colors"
+              className="px-6 py-2 text-sm font-medium bg-orange-500 text-white rounded-lg hover:bg-orange-600 disabled:opacity-50 transition-colors cursor-pointer"
             >
-              {isSubmitting ? 'Creating...' : 'Create Holiday'}
+              {isSubmitting ? 'Création...' : 'Créer un jour férié'}
             </button>
           </div>
         </form>
@@ -132,17 +132,17 @@ export default function PublicHolidaysPage() {
       {/* Holidays table */}
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
         <div className="px-6 py-4 border-b border-gray-100">
-          <p className="font-semibold text-gray-900">Holidays for {year}</p>
-          <p className="text-xs text-gray-400">{holidays.length} holiday(s)</p>
+          <p className="font-semibold text-gray-900">Jours fériés pour {year}</p>
+          <p className="text-xs text-gray-400">{holidays.length} jour(s) férié(s)</p>
         </div>
         {loading ? (
-          <p className="px-6 py-8 text-center text-gray-400">Loading...</p>
+          <p className="px-6 py-8 text-center text-gray-400">Chargement...</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="min-w-full text-sm">
               <thead>
                 <tr className="border-b border-gray-100">
-                  {['Name', 'Date', 'Year', ''].map((h) => (
+                  {['Nom', 'Date', 'Année', ''].map((h) => (
                     <th key={h} className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
                       {h}
                     </th>
@@ -152,7 +152,7 @@ export default function PublicHolidaysPage() {
               <tbody className="divide-y divide-gray-50">
                 {holidays.length === 0 ? (
                   <tr>
-                    <td colSpan={4} className="px-6 py-8 text-center text-gray-400">No holidays for {year}</td>
+                    <td colSpan={4} className="px-6 py-8 text-center text-gray-400">Aucun jour férié pour {year}</td>
                   </tr>
                 ) : (
                   holidays.map((h) => (
@@ -163,8 +163,8 @@ export default function PublicHolidaysPage() {
                       <td className="px-6 py-4">
                         <button
                           onClick={() => handleDelete(h.id)}
-                          className="text-red-400 hover:text-red-600 transition-colors"
-                          aria-label="Delete holiday"
+                          className="text-red-400 hover:text-red-600 transition-colors cursor-pointer"
+                          aria-label="Supprimer le jour férié"
                         >
                           <Trash2 size={15} />
                         </button>

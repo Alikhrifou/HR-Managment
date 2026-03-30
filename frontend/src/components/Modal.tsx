@@ -46,7 +46,7 @@ export default function Modal({ isOpen, onClose, title, description, size = 'md'
           </div>
           <button
             onClick={onClose}
-            className="ml-4 p-1 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors"
+            className="ml-4 p-1 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
             aria-label="Close"
           >
             <X size={18} />
@@ -54,7 +54,7 @@ export default function Modal({ isOpen, onClose, title, description, size = 'md'
         </div>
 
         {/* Body — scrollable */}
-        <div className="flex-1 overflow-y-auto px-6 py-5">
+        <div className="flex-1 overflow-y-auto px-2! py-5!">
           {children}
         </div>
       </div>

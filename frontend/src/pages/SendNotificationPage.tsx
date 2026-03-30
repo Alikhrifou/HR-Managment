@@ -50,7 +50,7 @@ export default function SendNotificationPage() {
       setSent('Notification sent successfully!')
       reset()
     } catch (e: any) {
-      setError('root', { message: e.response?.data?.message || 'Failed to send notification' })
+      setError('root', { message: e.response?.data?.message || 'Échec de l\'envoi de la notification' })
     }
   }
 
@@ -58,7 +58,7 @@ export default function SendNotificationPage() {
 
   return (
     <div className="space-y-6 max-w-2xl">
-      <h1 className="text-2xl font-bold text-gray-800">Send Notification</h1>
+      <h1 className="text-2xl font-bold text-gray-800">Envoyer une notification</h1>
 
       <div className="bg-white rounded-xl shadow p-6">
         {sent && (
@@ -68,39 +68,39 @@ export default function SendNotificationPage() {
         )}
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
-            <input {...register('title')} className={inputCls} placeholder="Notification title" />
+            <label className="block text-sm font-medium text-gray-700 mb-1">Titre</label>
+            <input {...register('title')} className={inputCls} placeholder="Titre de la notification" />
             {errors.title && <p className="text-red-500 text-xs mt-1">{errors.title.message}</p>}
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Message</label>
-            <textarea {...register('message')} rows={4} className={inputCls + ' resize-none'} placeholder="Notification message..." />
+            <textarea {...register('message')} rows={4} className={inputCls + ' resize-none'} placeholder="Message de la notification..." />
             {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message.message}</p>}
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Type</label>
               <select {...register('type')} className={inputCls}>
-                <option value="ANNOUNCEMENT">Announcement</option>
-                <option value="REMINDER">Reminder</option>
-                <option value="ALERT">Alert (sends email)</option>
+                <option value="ANNOUNCEMENT">Annonce</option>
+                <option value="REMINDER">Rappel</option>
+                <option value="ALERT">Alerte (envoie un email)</option>
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Target</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Cible</label>
               <select {...register('targetType')} className={inputCls}>
-                <option value="ALL">All Employees</option>
-                <option value="DEPARTMENT">Department</option>
-                <option value="INDIVIDUAL">Individual</option>
+                <option value="ALL">Tous les employés</option>
+                <option value="DEPARTMENT">épartement</option>
+                <option value="INDIVIDUAL">Individuel</option>
               </select>
             </div>
           </div>
 
           {targetType === 'DEPARTMENT' && (
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Department</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Département</label>
               <select {...register('targetId', { valueAsNumber: true })} className={inputCls}>
-                <option value="">— Select Department —</option>
+                <option value="">— Sélectionner un département —</option>
                 {departments.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
               </select>
               {errors.targetId && <p className="text-red-500 text-xs mt-1">{errors.targetId.message}</p>}
@@ -109,8 +109,8 @@ export default function SendNotificationPage() {
 
           {targetType === 'INDIVIDUAL' && (
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Employee ID</label>
-              <input {...register('targetId', { valueAsNumber: true })} type="number" className={inputCls} placeholder="Employee ID" />
+              <label className="block text-sm font-medium text-gray-700 mb-1">ID de l'employé</label>
+              <input {...register('targetId', { valueAsNumber: true })} type="number" className={inputCls} placeholder="ID de l'employé" />
               {errors.targetId && <p className="text-red-500 text-xs mt-1">{errors.targetId.message}</p>}
             </div>
           )}
@@ -118,8 +118,8 @@ export default function SendNotificationPage() {
           {errors.root && <p className="text-red-500 text-sm">{errors.root.message}</p>}
 
           <button type="submit" disabled={isSubmitting}
-            className="bg-blue-600 text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50">
-            {isSubmitting ? 'Sending...' : 'Send Notification'}
+            className="bg-blue-600 text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50 cursor-pointer">
+            {isSubmitting ? 'Envoi...' : 'Envoyer la notification'}
           </button>
         </form>
       </div>

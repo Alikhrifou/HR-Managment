@@ -52,17 +52,17 @@ export default function EmployeesPage() {
       {/* Page header */}
       <div className="flex items-start justify-between">
         <div className='p-3!'>
-          <h1 className="text-2xl font-bold text-gray-900">Employee Directory</h1>
-          <p className="text-sm text-gray-400 mt-0.5">Manage and view all employees in the organization</p>
+          <h1 className="text-2xl font-bold text-gray-900">Annuaire des employés</h1>
+          <p className="text-sm text-gray-400 mt-0.5">Gérer et consulter tous les employés de l'organisation</p>
         </div>
         {role === 'DRH' && (
           <button
             onClick={() => setShowAddModal(true)}
-            className="flex p-3! m-2! items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors shrink-0"
+            className="flex p-3! m-2! items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors shrink-0 cursor-pointer"
           >
             <UserPlus size={16} />
-            <span className="hidden sm:inline">Add New Employee</span>
-            <span className="sm:hidden">Add</span>
+            <span className="hidden sm:inline">Ajouter un employé</span>
+            <span className="sm:hidden">Ajouter</span>
           </button>
         )}
 
@@ -73,20 +73,20 @@ export default function EmployeesPage() {
       />
       </div>
 
-      {loading && <p className="text-gray-400">Loading employees...</p>}
+      {loading && <p className="text-gray-400">Chargement des employés...</p>}
       {error && <p className="text-red-500">{error}</p>}
 
       {!loading && !error && (
         <div className="bg-white rounded-xl border border-gray-100 shadow-sm">
           {/* Table header with count + search */}
           <div className="flex items-center justify-between p-6! border-b border-gray-100">
-            <p className="font-semibold text-gray-900">All Employees ({filtered.length})</p>
+            <p className="font-semibold text-gray-900">Tous les employés ({filtered.length})</p>
             <div className="relative">
               <Search size={14} className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400" />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search employees..."
+                placeholder="Rechercher des employés..."
                 className="pl-10! p-3! text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-400 w-full sm:w-56"
               />
             </div>
@@ -96,7 +96,7 @@ export default function EmployeesPage() {
             <table className="min-w-full">
               <thead>
                 <tr className="border-b border-gray-100 p-3!">
-                  {['Employee', 'Position', 'Department', 'Contact', 'Join Date', 'Status'].map((h) => (
+                  {['Employé', 'Poste', 'Département', 'Contact', 'Date d\'embauche', 'Statut'].map((h) => (
                     <th key={h} className="p-4! text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
                       {h}
                     </th>
@@ -106,7 +106,7 @@ export default function EmployeesPage() {
               <tbody className="divide-y divide-gray-50 ">
                 {filtered.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="text-center py-10 text-gray-400">No employees found</td>
+                    <td colSpan={6} className="text-center py-10 text-gray-400">Aucun employé trouvé</td>
                   </tr>
                 ) : (
                   filtered.map((emp) => (

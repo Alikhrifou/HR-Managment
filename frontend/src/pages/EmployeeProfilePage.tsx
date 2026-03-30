@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useParams, useNavigate } from 'react-router-dom'
 import { useAppSelector } from '../store/hooks'
 import { employeeApi, type EmployeeResponse } from '../api/employeeApi'
 import { vacationApi, type VacationBalance } from '../api/vacationApi'
 import { documentApi, type DocumentResponse } from '../api/documentApi'
 import VacationBalanceCard from '../components/VacationBalanceCard'
 import StatusBadge from '../components/StatusBadge'
+import { KeyRound } from 'lucide-react'
 
 export default function EmployeeProfilePage() {
   const { id } = useParams<{ id: string }>()
   const { employeeId: myEmployeeId, role } = useAppSelector((s) => s.auth)
   const profileId = id ? Number(id) : myEmployeeId
+  const navigate = useNavigate()
 
   const [employee, setEmployee] = useState<EmployeeResponse | null>(null)
   const [balance, setBalance] = useState<VacationBalance | null>(null)
@@ -40,11 +42,13 @@ export default function EmployeeProfilePage() {
     if (!file || !profileId) return
     setUploadingPhoto(true)
     try {
-      await documentApi.uploadProfilePhoto(profileId, file)
-      const empRes = await employeeApi.getById(profileId)
-      setEmployee(empRes.data as unknown as EmployeeResponse)
+      const res = await documentApi.uploadProfilePhoto(profileId, file)
+      // Use the returned presigned URL immediately; the stored DB path is not a valid URL
+      setEmployee((prev) => prev ? { ...prev, profilePhotoUrl: res.data.photoUrl } as any : prev)
     } finally {
       setUploadingPhoto(false)
+      // Reset input so same file can be re-selected
+      e.target.value = ''
     }
   }
 
@@ -76,14 +80,26 @@ export default function EmployeeProfilePage() {
   if (!employee) return <div className="text-center py-10 text-red-500">Employee not found</div>
 
   const canEdit = role === 'DRH' || profileId === myEmployeeId
+  const isOwnProfile = profileId === myEmployeeId
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-800">Employee Profile</h1>
+    <div className="space-y-6! p-3!">
+      <div className="flex items-start justify-between">
+        <h1 className="text-2xl font-bold text-gray-800">Profil de l'employé</h1>
+        {isOwnProfile && (
+          <button
+            onClick={() => navigate('/change-password')}
+            className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer shadow-sm"
+          >
+            <KeyRound size={15} />
+            Change Password
+          </button>
+        )}
+      </div>
 
       {/* Profile card */}
       <div className="bg-white rounded-xl shadow p-6 flex gap-6 items-start">
-        <div className="relative">
+        <div className="relative p-2!">
           <div className="w-24 h-24 rounded-full bg-gray-200 overflow-hidden flex items-center justify-center">
             {(employee as any).profilePhotoUrl ? (
               <img src={(employee as any).profilePhotoUrl} alt="Profile" className="w-full h-full object-cover" />
@@ -100,15 +116,15 @@ export default function EmployeeProfilePage() {
             </label>
           )}
         </div>
-        <div className="flex-1 grid grid-cols-2 gap-3">
-          <ProfileField label="First Name" value={employee.firstName} />
-          <ProfileField label="Last Name" value={employee.lastName} />
+        <div className="flex-1 grid grid-cols-2 gap-3! p-2!">
+          <ProfileField label="Prénom" value={employee.firstName} />
+          <ProfileField label="Nom" value={employee.lastName} />
           <ProfileField label="Email" value={employee.email} />
-          <ProfileField label="Phone" value={employee.phone} />
-          <ProfileField label="Department" value={employee.departmentName} />
-          <ProfileField label="Contract Type" value={(employee as any).contractType} />
-          <ProfileField label="Start Date" value={(employee as any).startDate} />
-          <ProfileField label="Status">
+          <ProfileField label="Téléphone" value={employee.phone} />
+          <ProfileField label="Département" value={employee.departmentName} />
+          <ProfileField label="Type de contrat" value={(employee as any).contractType} />
+          <ProfileField label="Date de début" value={(employee as any).startDate} />
+          <ProfileField label="Statut d'emploi">
             <StatusBadge status={employee.employmentStatus ?? 'ACTIVE'} />
           </ProfileField>
         </div>
@@ -127,26 +143,26 @@ export default function EmployeeProfilePage() {
 
       {/* Documents */}
       <div className="bg-white rounded-xl shadow p-6">
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between mb-4 p-3! m-2!">
           <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wide">Documents</h2>
           {canEdit && (
             <div className="flex items-center gap-2">
               <select value={docType} onChange={(e) => setDocType(e.target.value)}
                 className="border border-gray-300 rounded px-2 py-1 text-sm">
-                <option value="CONTRACT">Contract</option>
-                <option value="ID">ID Document</option>
-                <option value="DIPLOMA">Diploma</option>
-                <option value="OTHER">Other</option>
+                <option value="CONTRACT">Contrat</option>
+                <option value="ID">Document d'identité</option>
+                <option value="DIPLOMA">Diplôme</option>
+                <option value="OTHER">Autre</option>
               </select>
-              <label className="bg-blue-600 text-white px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer hover:bg-blue-700">
+              <label className="bg-blue-600 text-white px-3! py-1.5! rounded-lg text-xs font-medium cursor-pointer hover:bg-blue-700">
                 <input type="file" onChange={handleDocUpload} className="hidden" />
-                {uploadingDoc ? 'Uploading...' : '+ Upload'}
+                {uploadingDoc ? 'Téléchargement...' : '+ Télécharger'}
               </label>
             </div>
           )}
         </div>
         {documents.length === 0 ? (
-          <p className="text-sm text-gray-400 text-center py-4">No documents uploaded</p>
+          <p className="text-sm text-gray-400 text-center py-4">Aucun document téléchargé</p>
         ) : (
           <ul className="divide-y">
             {documents.map((doc) => (
@@ -157,10 +173,10 @@ export default function EmployeeProfilePage() {
                 </div>
                 <div className="flex gap-2">
                   <button onClick={() => handleDownload(doc.id, doc.fileName)}
-                    className="text-blue-600 hover:underline text-xs">Download</button>
+                    className="text-blue-600 hover:underline text-xs px-3! py-2!  border rounded-md cursor-pointer">Télécharger</button>
                   {canEdit && (
                     <button onClick={() => handleDocDelete(doc.id)}
-                      className="text-red-500 hover:underline text-xs">Delete</button>
+                      className="text-red-500 hover:underline text-xs px-3! py-2! border rounded-md cursor-pointer">Supprimer</button>
                   )}
                 </div>
               </li>

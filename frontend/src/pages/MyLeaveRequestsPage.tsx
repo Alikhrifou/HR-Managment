@@ -1,34 +1,25 @@
 import { useEffect, useState } from 'react'
 import { useAppSelector } from '../store/hooks'
+import { useNavigate } from 'react-router-dom'
 import { leaveApi, type LeaveRequestResponse } from '../api/leaveApi'
-import { useForm } from 'react-hook-form'
-import { yupResolver } from '@hookform/resolvers/yup'
-import * as yup from 'yup'
-import StatusBadge from '../components/StatusBadge'
 import LeaveCalendar from '../components/LeaveCalendar'
-
-const schema = yup.object({
-  startDate: yup.string().required('Start date is required'),
-  endDate: yup.string().required('End date is required'),
-  employeeNote: yup.string().optional(),
-})
-
-type FormData = yup.InferType<typeof schema>
+import LeaveRequestFormModal from '../components/LeaveRequestFormModal'
+import { Clock, CheckCircle2, XCircle, PlusCircle } from 'lucide-react'
 
 export default function MyLeaveRequestsPage() {
-  const { employeeId } = useAppSelector((s) => s.auth)
+  const navigate = useNavigate()
+  const { employeeId, role } = useAppSelector((s) => s.auth)
   const [requests, setRequests] = useState<LeaveRequestResponse[]>([])
   const [loading, setLoading] = useState(true)
-  const [showForm, setShowForm] = useState(false)
+  const [showModal, setShowModal] = useState(false)
   const [calendarEvents, setCalendarEvents] = useState<any[]>([])
 
-  const {
-    register,
-    handleSubmit,
-    reset,
-    setError,
-    formState: { errors, isSubmitting },
-  } = useForm<FormData>({ resolver: yupResolver(schema) })
+  // DRH should not access this page - redirect to leave management
+  useEffect(() => {
+    if (role === 'DRH') {
+      navigate('/leave-requests/review', { replace: true })
+    }
+  }, [role, navigate])
 
   useEffect(() => {
     if (!employeeId) return
@@ -49,18 +40,6 @@ export default function MyLeaveRequestsPage() {
     }
   }
 
-  const onSubmit = async (data: FormData) => {
-    if (!employeeId) return
-    try {
-      await leaveApi.create(employeeId, data)
-      reset()
-      setShowForm(false)
-      fetchData()
-    } catch (e: any) {
-      setError('root', { message: e.response?.data?.message || 'Failed to submit leave request' })
-    }
-  }
-
   const handleCancel = async (id: number) => {
     if (!employeeId || !confirm('Cancel this leave request?')) return
     try {
@@ -71,90 +50,125 @@ export default function MyLeaveRequestsPage() {
     }
   }
 
-  if (loading) return <div className="text-center py-10 text-gray-500">Loading...</div>
+  const statusBadge = (status: LeaveRequestResponse['status']) => {
+    const cfg = {
+      PENDING: {
+        icon: <Clock size={11} />,
+        cls: 'bg-orange-50 text-orange-500 border border-orange-200',
+        label: 'pending',
+      },
+      APPROVED: {
+        icon: <CheckCircle2 size={11} />,
+        cls: 'bg-green-50 text-green-600 border border-green-200',
+        label: 'approved',
+      },
+      REJECTED: {
+        icon: <XCircle size={11} />,
+        cls: 'bg-red-50 text-red-500 border border-red-200',
+        label: 'rejected',
+      },
+      CANCELLED: {
+        icon: <XCircle size={11} />,
+        cls: 'bg-gray-100 text-gray-500 border border-gray-200',
+        label: 'cancelled',
+      },
+    }
+    const { icon, cls, label } = cfg[status] ?? cfg.PENDING
+    return (
+      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${cls}`}>
+        {icon} {label}
+      </span>
+    )
+  }
+
+  if (loading) return <div className="text-center py-10 text-gray-400">Loading...</div>
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-gray-800">My Leave Requests</h1>
+    <div className="space-y-4 p-3!">
+      {/* Header */}
+      <div className="flex items-start justify-between p-3!">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">Mes demandes de congé</h1>
+          <p className="text-sm text-gray-400 mt-0.5">Consultez votre historique de congés et soumettez de nouvelles demandes</p>
+        </div>
         <button
-          onClick={() => setShowForm(!showForm)}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700"
+          onClick={() => setShowModal(true)}
+          className="flex p-3! cursor-pointer items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors shrink-0"
         >
-          {showForm ? 'Cancel' : '+ New Request'}
+          <PlusCircle size={16} />
+          <span className="hidden sm:inline">Nouvelle demande</span>
+          <span className="sm:hidden">Nouvelle</span>
         </button>
       </div>
 
-      {showForm && (
-        <div className="bg-white rounded-xl shadow p-6">
-          <h2 className="text-lg font-semibold text-gray-700 mb-4">New Leave Request</h2>
-          <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Start Date</label>
-              <input type="date" {...register('startDate')}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
-              {errors.startDate && <p className="text-red-500 text-xs mt-1">{errors.startDate.message}</p>}
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">End Date</label>
-              <input type="date" {...register('endDate')}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none" />
-              {errors.endDate && <p className="text-red-500 text-xs mt-1">{errors.endDate.message}</p>}
-            </div>
-            <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-1">Note (optional)</label>
-              <textarea {...register('employeeNote')} rows={3}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none resize-none" />
-            </div>
-            {errors.root && <p className="text-red-500 text-sm md:col-span-2">{errors.root.message}</p>}
-            <div className="md:col-span-2">
-              <button type="submit" disabled={isSubmitting}
-                className="bg-blue-600 text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50">
-                {isSubmitting ? 'Submitting...' : 'Submit Request'}
-              </button>
-            </div>
-          </form>
-        </div>
+      {/* Leave request modal */}
+      {employeeId && (
+        <LeaveRequestFormModal
+          isOpen={showModal}
+          onClose={() => setShowModal(false)}
+          employeeId={employeeId}
+          onCreated={() => { setShowModal(false); fetchData() }}
+        />
       )}
 
       {/* Calendar */}
+      <section className='p-3!'>
       <LeaveCalendar events={calendarEvents} />
+      </section>
 
-      {/* Table */}
-      <div className="bg-white rounded-xl shadow overflow-hidden">
-        <table className="w-full text-sm">
-          <thead className="bg-gray-50 border-b">
-            <tr>
-              <th className="px-4 py-3 text-left font-medium text-gray-500">Start</th>
-              <th className="px-4 py-3 text-left font-medium text-gray-500">End</th>
-              <th className="px-4 py-3 text-left font-medium text-gray-500">Days</th>
-              <th className="px-4 py-3 text-left font-medium text-gray-500">Status</th>
-              <th className="px-4 py-3 text-left font-medium text-gray-500">Note</th>
-              <th className="px-4 py-3"></th>
-            </tr>
-          </thead>
-          <tbody className="divide-y">
-            {requests.length === 0 ? (
-              <tr><td colSpan={6} className="px-4 py-8 text-center text-gray-400">No requests yet</td></tr>
-            ) : (
-              requests.map((r) => (
-                <tr key={r.id}>
-                  <td className="px-4 py-3">{r.startDate}</td>
-                  <td className="px-4 py-3">{r.endDate}</td>
-                  <td className="px-4 py-3">{r.totalDays}</td>
-                  <td className="px-4 py-3"><StatusBadge status={r.status} /></td>
-                  <td className="px-4 py-3 text-gray-500 max-w-xs truncate">{r.employeeNote ?? '—'}</td>
-                  <td className="px-4 py-3">
-                    {(r.status === 'PENDING') && (
-                      <button onClick={() => handleCancel(r.id)}
-                        className="text-red-500 hover:underline text-xs">Cancel</button>
-                    )}
+      {/* Requests table */}
+      <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden p-4! my-3!">
+        <div className="px-6 py-4 border-b border-gray-100 mb-4!">
+          <p className="font-semibold text-gray-900">Historique des demandes</p>
+          <p className="text-xs text-gray-400">{requests.length} demande(s) au total</p>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="min-w-full text-sm">
+            <thead>
+              <tr className="border-b border-gray-100">
+                {['Date de début', 'Date de fin', 'Jours', 'Statut', 'Note', ''].map((h) => (
+                  <th
+                    key={h}
+                    className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider"
+                  >
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-50">
+              {requests.length === 0 ? (
+                <tr>
+                  <td colSpan={6} className="px-6 py-10 text-center text-gray-400 p-3!">
+                    Aucune demande de congé pour le moment
                   </td>
                 </tr>
-              ))
-            )}
-          </tbody>
-        </table>
+              ) : (
+                requests.map((r) => (
+                  <tr key={r.id} className="hover:bg-gray-50 transition-colors p-3!">
+                    <td className="px-6 py-4 text-gray-700 p-3!">{r.startDate}</td>
+                    <td className="px-6 py-4 text-gray-700">{r.endDate}</td>
+                    <td className="px-6 py-4 font-medium text-gray-900">{r.totalDays}</td>
+                    <td className="px-6 py-4">{statusBadge(r.status)}</td>
+                    <td className="px-6 py-4 text-gray-500 max-w-50 truncate">
+                      {r.employeeNote ?? '—'}
+                    </td>
+                    <td className="px-6 py-4">
+                      {r.status === 'PENDING' && (
+                        <button
+                          onClick={() => handleCancel(r.id)}
+                          className="text-xs font-medium text-red-400 hover:text-red-600 transition-colors cursor-pointer"
+                        >
+                          Annuler
+                        </button>
+                      )}
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   )

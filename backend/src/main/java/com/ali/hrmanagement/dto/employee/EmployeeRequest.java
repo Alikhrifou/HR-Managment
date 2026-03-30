@@ -47,6 +47,9 @@ public class EmployeeRequest {
     // For onboarding: assign role
     private Role role;
 
+    // Initial password set by HR (optional — auto-generated if blank)
+    private String initialPassword;
+
     // Vacation policy
     private Integer annualVacationDays;
 }

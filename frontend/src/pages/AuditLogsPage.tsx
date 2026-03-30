@@ -39,26 +39,26 @@ export default function AuditLogsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-800">Audit Logs</h1>
+      <h1 className="text-2xl font-bold text-gray-800">Journaux d'audit</h1>
 
       <div className="bg-white rounded-xl shadow overflow-hidden">
         {loading ? (
-          <p className="px-4 py-8 text-center text-gray-400">Loading...</p>
+          <p className="px-4 py-8 text-center text-gray-400">Chargement...</p>
         ) : (
           <>
             <table className="w-full text-sm">
               <thead className="bg-gray-50 border-b">
                 <tr>
                   <th className="px-4 py-3 text-left font-medium text-gray-500">Date</th>
-                  <th className="px-4 py-3 text-left font-medium text-gray-500">Actor</th>
+                  <th className="px-4 py-3 text-left font-medium text-gray-500">Acteur</th>
                   <th className="px-4 py-3 text-left font-medium text-gray-500">Action</th>
-                  <th className="px-4 py-3 text-left font-medium text-gray-500">Entity</th>
-                  <th className="px-4 py-3 text-left font-medium text-gray-500">Details</th>
+                  <th className="px-4 py-3 text-left font-medium text-gray-500">Entité</th>
+                  <th className="px-4 py-3 text-left font-medium text-gray-500">Détails</th>
                 </tr>
               </thead>
               <tbody className="divide-y">
                 {page?.content.length === 0 ? (
-                  <tr><td colSpan={5} className="px-4 py-8 text-center text-gray-400">No audit logs</td></tr>
+                  <tr><td colSpan={5} className="px-4 py-8 text-center text-gray-400">Aucun journal d'audit</td></tr>
                 ) : (
                   page?.content.map((log) => (
                     <tr key={log.id}>
@@ -84,22 +84,22 @@ export default function AuditLogsPage() {
             {page && page.totalPages > 1 && (
               <div className="px-4 py-3 border-t flex items-center justify-between">
                 <span className="text-sm text-gray-500">
-                  Page {page.number + 1} of {page.totalPages} ({page.totalElements} total)
+                  Page {page.number + 1} sur {page.totalPages} ({page.totalElements} au total)
                 </span>
                 <div className="flex gap-2">
                   <button
                     onClick={() => setCurrentPage((p) => Math.max(0, p - 1))}
                     disabled={page.number === 0}
-                    className="px-3 py-1 text-sm border rounded hover:bg-gray-50 disabled:opacity-40"
+                    className="px-3 py-1 text-sm border rounded hover:bg-gray-50 disabled:opacity-40 cursor-pointer"
                   >
-                    Previous
+                    Précédent
                   </button>
                   <button
                     onClick={() => setCurrentPage((p) => Math.min(page.totalPages - 1, p + 1))}
                     disabled={page.number >= page.totalPages - 1}
-                    className="px-3 py-1 text-sm border rounded hover:bg-gray-50 disabled:opacity-40"
+                    className="px-3 py-1 text-sm border rounded hover:bg-gray-50 disabled:opacity-40 cursor-pointer"
                   >
-                    Next
+                    Suivant
                   </button>
                 </div>
               </div>

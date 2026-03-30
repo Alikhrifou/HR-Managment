@@ -73,6 +73,7 @@ export interface EmployeeRequest {
   contractType?: string
   startDate?: string
   annualVacationDays?: number
+  initialPassword?: string
 }
 
 export const employeeApi = {

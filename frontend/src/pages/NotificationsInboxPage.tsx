@@ -42,12 +42,12 @@ export default function NotificationsInboxPage() {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-gray-800">Notifications</h1>
         <button onClick={handleMarkAll}
-          className="text-sm text-blue-600 hover:underline">Mark all as read</button>
+          className="text-sm text-blue-600 hover:underline cursor-pointer">Marquer tout comme lu</button>
       </div>
 
       <div className="bg-white rounded-xl shadow divide-y">
         {notifications.length === 0 ? (
-          <p className="px-6 py-8 text-center text-gray-400">No notifications</p>
+          <p className="px-6 py-8 text-center text-gray-400">Aucune notification</p>
         ) : (
           notifications.map((n) => (
             <div
@@ -66,11 +66,11 @@ export default function NotificationsInboxPage() {
                   <p className="text-sm text-gray-600">{n.message}</p>
                   <p className="text-xs text-gray-400 mt-1">
                     {new Date(n.createdAt).toLocaleString()}
-                    {n.senderName && ` • From: ${n.senderName}`}
+                    {n.senderName && ` • De: ${n.senderName}`}
                   </p>
                 </div>
                 {!n.isRead && (
-                  <span className="w-2.5 h-2.5 bg-blue-500 rounded-full mt-1 flex-shrink-0" />
+                  <span className="w-2.5 h-2.5 bg-blue-500 rounded-full mt-1 shrink-0" />
                 )}
               </div>
             </div>

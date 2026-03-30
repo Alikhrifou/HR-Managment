@@ -76,22 +76,22 @@ export default function LeaveRequestsReviewPage() {
     <div className="space-y-4">
       {/* Page header */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">Leave Management</h1>
-        <p className="text-sm text-gray-400 mt-0.5">Review and manage leave requests</p>
+        <h1 className="text-2xl font-bold text-gray-900">Gestion des congés</h1>
+        <p className="text-sm text-gray-400 mt-0.5">Revoir et gérer les demandes de congé</p>
       </div>
 
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm">
         {/* Table header */}
         <div className="px-6 py-4 border-b border-gray-100">
-          <p className="font-semibold text-gray-900">All Leave Requests</p>
-          <p className="text-xs text-gray-400">{requests.length} total request(s)</p>
+          <p className="font-semibold text-gray-900">Toutes les demandes de congé</p>
+          <p className="text-xs text-gray-400">{requests.length} demande(s) au total</p>
         </div>
 
         <div className="overflow-x-auto">
           <table className="min-w-full">
             <thead>
               <tr className="border-b border-gray-100">
-                {['Employee', 'Type', 'Start Date', 'End Date', 'Days', 'Reason', 'Status', 'Actions'].map((h) => (
+                {['Employé', 'Type', 'Date de début', 'Date de fin', 'Jours', 'Raison', 'Statut', 'Actions'].map((h) => (
                   <th key={h} className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
                     {h}
                   </th>
@@ -101,7 +101,7 @@ export default function LeaveRequestsReviewPage() {
             <tbody className="divide-y divide-gray-50">
               {requests.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="text-center py-10 text-gray-400">No leave requests</td>
+                  <td colSpan={8} className="text-center py-10 text-gray-400">Aucune demande de congé</td>
                 </tr>
               ) : (
                 requests.map((r) => (
@@ -109,7 +109,7 @@ export default function LeaveRequestsReviewPage() {
                     <td className="px-6 py-4 text-sm font-semibold text-gray-900">{r.employeeName}</td>
                     <td className="px-6 py-4">
                       <span className="px-2.5 py-1 text-xs font-medium bg-gray-100 text-gray-700 rounded-md">
-                        {'Vacation'}
+                        {'Vacances'}
                       </span>
                     </td>
                     <td className="px-6 py-4 text-sm text-gray-600">{r.startDate}</td>
@@ -124,15 +124,15 @@ export default function LeaveRequestsReviewPage() {
                         <div className="flex gap-2">
                           <button
                             onClick={() => handleApprove(r.id)}
-                            className="px-3 py-1.5 text-xs font-medium border border-green-500 text-green-600 rounded-lg hover:bg-green-50 transition-colors"
+                            className="px-3 py-1.5 text-xs font-medium border border-green-500 text-green-600 rounded-lg hover:bg-green-50 transition-colors cursor-pointer"
                           >
-                            Approve
+                            Approuver
                           </button>
                           <button
                             onClick={() => setRejectId(r.id)}
-                            className="px-3 py-1.5 text-xs font-medium border border-red-400 text-red-500 rounded-lg hover:bg-red-50 transition-colors"
+                            className="px-3 py-1.5 text-xs font-medium border border-red-400 text-red-500 rounded-lg hover:bg-red-50 transition-colors cursor-pointer"
                           >
-                            Reject
+                            Rejeter
                           </button>
                         </div>
                       )}
@@ -149,29 +149,29 @@ export default function LeaveRequestsReviewPage() {
       <Modal
         isOpen={!!rejectId}
         onClose={() => { setRejectId(null); setRejectReason('') }}
-        title="Reject Leave Request"
-        description="Please provide a reason for rejecting this request."
+        title="Rejeter la demande de congé"
+        description="Veuillez fournir une raison pour rejeter cette demande."
         size="sm"
       >
         <textarea
           value={rejectReason}
           onChange={(e) => setRejectReason(e.target.value)}
-          placeholder="Rejection reason..."
+          placeholder="Raison du rejet..."
           rows={3}
           className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-orange-400 focus:outline-none resize-none mb-4"
         />
         <div className="flex gap-3 justify-end">
           <button
             onClick={() => { setRejectId(null); setRejectReason('') }}
-            className="px-4 py-2 text-sm font-medium text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors"
+            className="px-4 py-2 text-sm font-medium text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors cursor-pointer"
           >
-            Cancel
+            Annuler
           </button>
           <button
             onClick={handleReject}
-            className="px-4 py-2 text-sm font-medium bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors"
+            className="px-4 py-2 text-sm font-medium bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors cursor-pointer"
           >
-            Confirm Reject
+            Confirmer le rejet
           </button>
         </div>
       </Modal>

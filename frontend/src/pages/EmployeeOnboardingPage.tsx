@@ -35,16 +35,16 @@ export default function EmployeeOnboardingPage() {
     <div className="space-y-4">
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Employee Onboarding</h1>
-          <p className="text-sm text-gray-400 mt-0.5">Manage employee accounts and onboard new team members</p>
+          <h1 className="text-2xl font-bold text-gray-900">Intégration des employés</h1>
+          <p className="text-sm text-gray-400 mt-0.5">Gérer les comptes des employés et intégrer les nouveaux membres de l'équipe</p>
         </div>
         <button
           onClick={() => setShowForm(true)}
-          className="flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors shrink-0"
+          className="flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors shrink-0 cursor-pointer"
         >
           <UserPlus size={16} />
-          <span className="hidden sm:inline">Add Employee</span>
-          <span className="sm:hidden">Add</span>
+          <span className="hidden sm:inline">Ajouter un employé</span>
+          <span className="sm:hidden">Ajouter</span>
         </button>
       </div>
 
@@ -56,13 +56,13 @@ export default function EmployeeOnboardingPage() {
 
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
         <div className="px-6 py-4 border-b border-gray-100">
-          <p className="font-semibold text-gray-900">All Employees ({employees.length})</p>
+          <p className="font-semibold text-gray-900">Tous les employés ({employees.length})</p>
         </div>
         <div className="overflow-x-auto">
           <table className="min-w-full text-sm">
             <thead>
               <tr className="border-b border-gray-100">
-                {['Name', 'Email', 'Department', 'Role', 'Status', ''].map((h) => (
+                {['Nom', 'Email', 'Département', 'Rôle', 'Statut', ''].map((h) => (
                   <th key={h} className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
                     {h}
                   </th>
@@ -72,7 +72,7 @@ export default function EmployeeOnboardingPage() {
             <tbody className="divide-y divide-gray-50">
               {employees.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-8 text-center text-gray-400">No employees yet</td>
+                  <td colSpan={6} className="px-6 py-8 text-center text-gray-400">Aucun employé pour le moment</td>
                 </tr>
               ) : (
                 employees.map((e) => {
@@ -102,9 +102,9 @@ export default function EmployeeOnboardingPage() {
                       <td className="px-6 py-4">
                         <button
                           onClick={() => handleDelete(e.id)}
-                          className="text-xs font-medium text-red-500 hover:text-red-700 transition-colors"
+                          className="text-xs font-medium text-red-500 hover:text-red-700 transition-colors cursor-pointer"
                         >
-                          Delete
+                          Supprimer
                         </button>
                       </td>
                     </tr>

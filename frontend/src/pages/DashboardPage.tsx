@@ -34,7 +34,7 @@ function DrhDashboardView({ userName }: { userName: string }) {
     <div className="space-y-6">
       {/* Welcome */}
       <div className='p-3!'>
-        <h1 className="text-2xl font-bold text-gray-900">Welcome back, {userName}!</h1>
+        <h1 className="text-2xl font-bold text-gray-900">Bienvenu, {userName}!</h1>
         <p className="text-sm text-gray-400 mt-0.5">Here's what's happening in your organization today.</p>
       </div>
 
@@ -93,7 +93,7 @@ function DrhDashboardView({ userName }: { userName: string }) {
           </div>
           <div className="space-y-3 p-3! gap-3!">
             <button onClick={() => navigate('/employees')}
-              className="w-full flex items-center gap-3 p-2! bg-orange-500 rounded-lg text-white hover:bg-orange-600 transition-colors">
+              className="w-full flex items-center gap-3 p-2! bg-orange-500 rounded-lg text-white hover:bg-orange-600 transition-colors cursor-pointer">
               <Users size={18} />
               <div className="text-left">
                 <p className="text-sm font-semibold">Manage Employees</p>
@@ -101,7 +101,7 @@ function DrhDashboardView({ userName }: { userName: string }) {
               </div>
             </button>
             <button onClick={() => navigate('/leave-requests/review')}
-              className="w-full flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+              className="w-full flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer">
               <CheckCircle size={18} className="text-orange-500" />
               <div className="text-left">
                 <p className="text-sm font-semibold text-gray-800">Approve Leaves</p>
@@ -109,7 +109,7 @@ function DrhDashboardView({ userName }: { userName: string }) {
               </div>
             </button>
             <button onClick={() => navigate('/reports')}
-              className="w-full flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+              className="w-full flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer">
               <BarChart3 size={18} className="text-orange-500" />
               <div className="text-left">
                 <p className="text-sm font-semibold text-gray-800">View Reports</p>
@@ -136,28 +136,28 @@ function DirectorDashboardView({ directorId, userName }: { directorId: number; u
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">Welcome back, {userName}!</h1>
-        <p className="text-sm text-gray-400 mt-0.5">Here's your team overview for today.</p>
+      <div className='p-3!'>
+        <h1 className="text-2xl font-bold text-gray-900">Bienvenue, {userName}!</h1>
+        <p className="text-sm text-gray-400 mt-0.5">Voici un aperçu de votre équipe pour aujourd'hui.</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <StatCard label="Team Size" value={data.teamSize} sub="Total members" Icon={Users} />
-        <StatCard label="Pending Requests" value={data.pendingRequests} sub="Awaiting review" Icon={CalendarDays} />
+        <StatCard label="Taille de l'équipe" value={data.teamSize} sub="Membres totaux" Icon={Users} />
+        <StatCard label="Demandes en attente" value={data.pendingRequests} sub="En attente de révision" Icon={CalendarDays} />
       </div>
 
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
         <div className="mb-4">
-          <p className="font-semibold text-gray-900">Team Members</p>
-          <p className="text-xs text-gray-400">Vacation balance overview</p>
+          <p className="font-semibold text-gray-900">Membres de l'équipe</p>
+          <p className="text-xs text-gray-400">Aperçu du solde des congés</p>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-gray-100">
-                <th className="pb-3 text-left font-medium text-gray-400 text-xs uppercase tracking-wide">Employee</th>
-                <th className="pb-3 text-right font-medium text-gray-400 text-xs uppercase tracking-wide">Remaining Days</th>
-                <th className="pb-3 text-right font-medium text-gray-400 text-xs uppercase tracking-wide">Pending</th>
+                <th className="pb-3 text-left font-medium text-gray-400 text-xs uppercase tracking-wide">Employé</th>
+                <th className="pb-3 text-right font-medium text-gray-400 text-xs uppercase tracking-wide">Jours restants</th>
+                <th className="pb-3 text-right font-medium text-gray-400 text-xs uppercase tracking-wide">En attente</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50">
@@ -192,19 +192,19 @@ function EmployeeDashboardView({ employeeId, userName }: { employeeId: number; u
     dashboardApi.getEmployeeDashboard(employeeId).then((r) => setData(r.data)).finally(() => setLoading(false))
   }, [employeeId])
 
-  if (loading) return <div className="text-center py-10 text-gray-400">Loading dashboard...</div>
+  if (loading) return <div className="text-center py-10 text-gray-400">Chargement du tableau de bord...</div>
   if (!data) return null
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">Welcome back, {userName}!</h1>
-        <p className="text-sm text-gray-400 mt-0.5">Here's your personal overview for today.</p>
+    <div className="space-y-6 p-3!">
+      <div className='p-3!'>
+        <h1 className="text-2xl font-bold text-gray-900">Bienvenue, {userName}!</h1>
+        <p className="text-sm text-gray-400 mt-0.5">Voici un aperçu de votre journée.</p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <StatCard label="Pending Requests" value={data.pendingRequests} sub="Awaiting approval" Icon={CalendarDays} />
-        <StatCard label="Notifications" value={data.unreadNotifications} sub="Unread" Icon={Clock} />
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-3!">
+        <StatCard label="Demandes en attente" value={data.pendingRequests} sub="En attente de révision" Icon={CalendarDays} />
+        <StatCard label="Notifications" value={data.unreadNotifications} sub="Non lues" Icon={Clock} />
       </div>
 
       <VacationBalanceCard
@@ -215,17 +215,17 @@ function EmployeeDashboardView({ employeeId, userName }: { employeeId: number; u
         annualDays={data.accruedDays || 18}
       />
 
-      <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
-        <div className="mb-4">
-          <p className="font-semibold text-gray-900">Quick Actions</p>
+      <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 mt-3!">
+        <div className="mb-4 p-3!">
+          <p className="font-semibold text-gray-900">Actions rapides</p>
         </div>
-        <div className="space-y-3">
+        <div className="space-y-3 p-3! gap-3!">
           <button onClick={() => navigate('/leave-requests/my')}
-            className="w-full flex items-center gap-3 p-3 bg-orange-500 rounded-lg text-white hover:bg-orange-600 transition-colors">
+            className="w-full flex items-center gap-3 p-3 bg-orange-500 rounded-lg text-white hover:bg-orange-600 transition-colors cursor-pointer">
             <CalendarDays size={18} />
-            <div className="text-left">
-              <p className="text-sm font-semibold">Request Leave</p>
-              <p className="text-xs opacity-80">Submit a new leave request</p>
+            <div className="text-left p-3!">
+              <p className="text-sm font-semibold">Demander un congé</p>
+              <p className="text-xs opacity-80">Soumettre une nouvelle demande de congé</p>
             </div>
           </button>
         </div>

@@ -26,6 +26,7 @@ public class EmployeeService {
     @Autowired private PasswordEncoder passwordEncoder;
     @Autowired private EmailService emailService;
     @Autowired private AuditLogService auditLogService;
+    @Autowired private MinioService minioService;
 
     public List<EmployeeResponse> getAll() {
         return employeeRepository.findAll().stream()
@@ -58,8 +59,10 @@ public class EmployeeService {
             throw new BadRequestException("Email already used: " + request.getEmail());
         }
 
-        // Generate temp password
-        String tempPassword = generateTempPassword();
+        // Use HR-provided password or generate a temp one
+        String tempPassword = (request.getInitialPassword() != null && !request.getInitialPassword().isBlank())
+                ? request.getInitialPassword()
+                : generateTempPassword();
         Role role = request.getRole() != null ? request.getRole() : Role.EMPLOYEE;
 
         // Create user account
@@ -237,8 +240,20 @@ public class EmployeeService {
                 .emergencyContactPhone(emp.getEmergencyContactPhone())
                 .contractType(emp.getContractType())
                 .startDate(emp.getStartDate())
-                .profilePhotoUrl(emp.getProfilePhotoUrl())
+                .profilePhotoUrl(resolvePhotoUrl(emp.getProfilePhotoUrl()))
                 .createdAt(emp.getCreatedAt())
                 .build();
+    }
+
+    private String resolvePhotoUrl(String rawUrl) {
+        if (rawUrl == null || !rawUrl.contains("/")) return rawUrl;
+        int idx = rawUrl.indexOf('/');
+        String bucket = rawUrl.substring(0, idx);
+        String objectName = rawUrl.substring(idx + 1);
+        try {
+            return minioService.getPresignedUrl(bucket, objectName);
+        } catch (Exception e) {
+            return null;
+        }
     }
 }
